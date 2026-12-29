@@ -1,0 +1,21 @@
+{
+  "brand": "Peer 1 — Valid",
+  "networks": [
+    {
+      "name": "peer1",
+      "front_man": "peer1_front",
+      "hocon": "./peer1.network.json",
+      "description": "Demo peer with a valid TrustGate assurance credential."
+    }
+  ],
+  "llm_router": {
+    "mock": true
+  },
+  "peer_policy": {
+    "mode": "closed"
+  },
+  "assuranceCredential": "http://localhost:8084/demo-credential-peer1-valid.jwt",
+  "theme": {
+    "primary": "#166534"
+  }
+}

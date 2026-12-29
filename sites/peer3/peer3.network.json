@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "description": "Demo peer 3 — network definition changed after credential issuance.",
+    "name": "peer3"
+  },
+  "tools": [
+    {
+      "name": "peer3_front",
+      "function": {
+        "description": "Front agent for the changed peer site."
+      },
+      "instructions": "You are a demo agent on Peer 3. The network definition has been altered after the assurance credential was issued, so the hash no longer matches.",
+      "tools": []
+    }
+  ]
+}

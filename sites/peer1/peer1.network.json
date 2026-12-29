@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "description": "Demo peer 1 — valid assurance credential. Simple local guide agent.",
+    "name": "peer1"
+  },
+  "tools": [
+    {
+      "name": "peer1_front",
+      "function": {
+        "description": "Front agent for the valid peer site."
+      },
+      "instructions": "You are a helpful demo agent on Peer 1. You have a valid, non-revoked TrustGate assurance credential. Answer questions about being a trusted peer.",
+      "tools": []
+    }
+  ]
+}

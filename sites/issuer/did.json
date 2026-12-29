@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1"
+  ],
+  "id": "did:web:meridianassurance.org:demo",
+  "verificationMethod": [
+    {
+      "id": "did:web:meridianassurance.org:demo#demo-meridian-2026",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:meridianassurance.org:demo",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "x": "kzDyvQ25AoHXqanCJ37J3PNs6M1XFpVJ7Zn1ZAEt3R8",
+        "y": "QjwYw-dhkMHEXpYK42bjXNDjz0B4x62aiMHhH106pjU",
+        "crv": "P-256",
+        "alg": "ES256",
+        "use": "sig",
+        "kid": "demo-meridian-2026"
+      }
+    }
+  ],
+  "assertionMethod": [
+    "did:web:meridianassurance.org:demo#demo-meridian-2026"
+  ]
+}

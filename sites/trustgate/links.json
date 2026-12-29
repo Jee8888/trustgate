@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "trustgate": {
+      "peer1": "http://localhost:8081/peer1",
+      "peer2": "http://localhost:8082/peer2",
+      "peer3": "http://localhost:8083/peer3"
+    }
+  }
+}

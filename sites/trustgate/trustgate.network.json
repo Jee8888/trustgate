@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "description": "TrustGate peer verification assistant. Consults a peer agent network through a link slot; TrustGate verifies the peer's signed assurance credential before the runtime loads it.",
+    "name": "trustgate",
+    "sample_queries": ["Ask the selected peer agent to introduce itself and say what it does."]
+  },
+  "tools": [
+    {
+      "name": "trustgate_front",
+      "function": {
+        "description": "Front agent that consults a peer agent network chosen by the user."
+      },
+      "instructions": "You are the TrustGate assistant. When the user asks you to consult a peer agent network, call the 'peer' tool with the user's request and report the peer's answer. The browser verifies the peer's assurance credential before the peer network is loaded. Be concise and clear.",
+      "tools": [
+        "peer"
+      ]
+    }
+  ],
+  "link_slots": {
+    "peer": {
+      "callers": [
+        "trustgate_front"
+      ]
+    }
+  }
+}

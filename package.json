@@ -1,0 +1,26 @@
+{
+  "name": "trustgate",
+  "version": "1.0.0",
+  "description": "TrustGate: Independent assurance credentials for the Open Agentic Web",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate": "node scripts/generate-demo-keys.mjs",
+    "serve": "node scripts/serve-local.mjs",
+    "build": "node scripts/build-static.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "license": "Apache-2.0",
+  "author": "Jeevan Ananthan / Meridian Assurance",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meridianassurance/trustgate"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  }
+}

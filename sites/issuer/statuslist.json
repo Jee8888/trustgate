@@ -1,0 +1,10 @@
+{
+  "iss": "did:web:meridianassurance.org:demo",
+  "iat": 1798519209,
+  "exp": 1830055209,
+  "type": "TrustGateStatusList",
+  "name": "DEMO status list",
+  "revoked": [
+    "urn:uuid:demo-credential-peer2-revoked"
+  ]
+}

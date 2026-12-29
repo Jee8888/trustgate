@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.key
+*.pem
+private/
+demo-private-key.json
+demo-private-key.jwk
+.DS_Store
+*.log
+dist/
+.vitest-cache/
+*.jwk

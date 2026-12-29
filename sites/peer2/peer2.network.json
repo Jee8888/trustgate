@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "description": "Demo peer 2 — revoked assurance credential.",
+    "name": "peer2"
+  },
+  "tools": [
+    {
+      "name": "peer2_front",
+      "function": {
+        "description": "Front agent for the revoked peer site."
+      },
+      "instructions": "You are a demo agent on Peer 2. Your assurance credential has been revoked. Explain that revocation means the issuer no longer stands behind this network definition.",
+      "tools": []
+    }
+  ]
+}

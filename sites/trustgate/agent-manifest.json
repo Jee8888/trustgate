@@ -1,0 +1,36 @@
+{
+  "brand": "TrustGate by Meridian Assurance",
+  "networks": [
+    {
+      "name": "trustgate",
+      "front_man": "trustgate_front",
+      "hocon": "./trustgate.network.json",
+      "description": "Independent assurance verification for peer agent networks before consent and load."
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the three demo peer origins may be contacted, and only after TrustGate verification and the visitor's consent."
+  },
+  "theme": {
+    "primary": "#1a365d"
+  },
+  "assurance": {
+    "verifier": "browser",
+    "issuerDid": "did:web:meridianassurance.org:demo"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://localhost:8082",
+    "http://localhost:8083",
+    "https://peer-1.meridianassurance.org",
+    "https://peer-2.meridianassurance.org",
+    "https://peer-3.meridianassurance.org"
+  ]
+}

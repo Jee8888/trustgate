@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustGate — Independent Assurance for the Agentic Web</title>
+  <style>
+    :root { --primary: #1a365d; --bg: #f7fafc; --card: #fff; --ok: #166534; --warn: #92400e; --bad: #9b1c1c; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: #1a202c; }
+    header { background: var(--primary); color: white; padding: 1.5rem 2rem; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    header p { margin: 0.25rem 0 0; opacity: 0.9; font-size: 0.9rem; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; }
+    .peers { background: var(--card); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .peers h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+    .peer-btn { display: block; width: 100%; text-align: left; padding: 0.6rem 0.75rem; margin-bottom: 0.5rem; border: 1px solid #e2e8f0; border-radius: 6px; background: white; cursor: pointer; font-size: 0.9rem; }
+    .peer-btn:hover { border-color: var(--primary); }
+    .chat { background: var(--card); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; min-height: 480px; }
+    .messages { flex: 1; overflow-y: auto; padding: 0.5rem; }
+    .msg { margin-bottom: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 8px; max-width: 80%; }
+    .msg.user { background: #ebf8ff; margin-left: auto; }
+    .msg.assistant { background: #f7fafc; border: 1px solid #e2e8f0; }
+    .consent { background: #fffbeb; border: 1px solid #fbbf24; border-radius: 8px; padding: 1rem; margin: 0.5rem 0; }
+    .consent h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    .status { font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+    .status.valid { background: #dcfce7; color: var(--ok); }
+    .status.revoked, .status.expired, .status.changed { background: #fee2e2; color: var(--bad); }
+    .status.none, .status.error { background: #fef3c7; color: var(--warn); }
+    .policy { margin-top: 0.5rem; font-size: 0.85rem; }
+    .policy button { margin-right: 0.5rem; padding: 0.3rem 0.7rem; border-radius: 4px; border: 1px solid #cbd5e0; background: white; cursor: pointer; }
+    input, button.send { padding: 0.6rem; border-radius: 6px; border: 1px solid #cbd5e0; }
+    .input-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .input-row input { flex: 1; }
+    .input-row button { background: var(--primary); color: white; border: none; }
+    footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: #718096; }
+    .runtime { background: var(--card); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); min-height: 560px; display: flex; flex-direction: column; }
+    #app { flex: 1; display: flex; flex-direction: column; min-height: 560px; }
+    #app .ns-app, #app .ns-shell { flex: 1; }
+    .tg-result { margin: 8px 0; padding: 8px 10px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; }
+    .tg-result.blocked { background: #fef2f2; border-color: #fca5a5; }
+    .tg-result.warn { background: #fffbeb; border-color: #fbbf24; }
+    .tg-result .status { margin-left: 4px; }
+    .tg-log { margin-top: 1rem; font-size: 0.75rem; color: #475569; max-height: 180px; overflow: auto; }
+    .tg-log div { padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+    .peer-btn.active { border-color: var(--primary); background: #eff6ff; }
+    .model-note { font-size: 0.75rem; color: #718096; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TrustGate</h1>
+    <p>Independent, signed, revocable assurance for peer agent networks — checked before the browser runtime loads a peer.</p>
+  </header>
+  <main>
+    <aside class="peers">
+      <h2>Demo Peers</h2>
+      <p style="font-size:0.78rem;color:#475569;margin:0 0 0.6rem;">Pick a peer. The TrustGate agent network, running in this browser on the nsDeploy runtime, asks that peer. Before the runtime loads the peer, TrustGate verifies its credential.</p>
+      <button class="peer-btn" data-peer="peer1" data-name="Peer 1 (Valid)">Peer 1 — Valid credential</button>
+      <button class="peer-btn" data-peer="peer2" data-name="Peer 2 (Revoked)">Peer 2 — Revoked</button>
+      <button class="peer-btn" data-peer="peer3" data-name="Peer 3 (Changed)">Peer 3 — Changed after testing</button>
+      <p style="font-size:0.75rem;color:#718096;margin-top:1rem;">User policy for peers that are not valid:</p>
+      <label><input type="radio" name="policy" value="allow" checked> Allow with status</label><br>
+      <label><input type="radio" name="policy" value="warn"> Warn on non-valid</label><br>
+      <label><input type="radio" name="policy" value="block"> Block non-valid</label>
+      <p class="model-note">Model: the runtime's built-in browser mock by default. Open <b>AI model settings</b> in the chat to use your own key; the key stays in this browser and is never committed.</p>
+      <h2 style="margin-top:1rem;">TrustGate log</h2>
+      <div class="tg-log" id="tg-log" aria-live="polite"></div>
+    </aside>
+    <section class="runtime">
+      <div id="app"></div>
+    </section>
+  </main>
+  <footer>
+    TrustGate by Meridian Assurance · DEMO credentials only · Apache-2.0<br>
+    Demo prepared for the Open Agentic Web Challenge. Runs the nsDeploy reference browser runtime.
+  </footer>
+
+  <script type="module">
+    import { boot } from '/runtime/ts-package/index.js';
+    import { verifyPeer } from '/src/verifier.js';
+    import { installTrustGate } from '/src/gate.js';
+    import { getOrigins, getMode } from '/config.js';
+
+    const origins = getOrigins();
+    const logEl = document.getElementById('tg-log');
+    const labels = {
+      valid: 'VALID', revoked: 'REVOKED', expired: 'EXPIRED OR NOT YET VALID',
+      changed: 'CHANGED SINCE TESTING', none: 'NO CREDENTIAL', error: 'VERIFICATION FAILED'
+    };
+
+    function log(text) {
+      const line = document.createElement('div');
+      line.textContent = new Date().toLocaleTimeString() + ' — ' + text;
+      logEl.prepend(line);
+    }
+
+    function getPolicy() {
+      return document.querySelector('input[name="policy"]:checked')?.value || 'block';
+    }
+
+    const { engine, trace } = await boot('#app');
+
+    function renderResult({ info, record, decision, blocked }) {
+      const cards = [...document.querySelectorAll('.ns-consent')].filter(c => !c.dataset.tgDone);
+      const card = blocked ? null : cards[cards.length - 1];
+      const box = document.createElement('div');
+      box.className = 'tg-result' + (blocked ? ' blocked' : decision.warn ? ' warn' : '');
+      box.dataset.tgStatus = record.status;
+      const title = document.createElement('div');
+      title.append('TrustGate DEMO assurance status: ');
+      const badge = document.createElement('span');
+      badge.className = 'status ' + (labels[record.status] ? record.status : 'error');
+      badge.textContent = labels[record.status] || 'VERIFICATION FAILED';
+      title.append(badge);
+      box.append(title);
+      const d = record.verification?.details || {};
+      const reason = document.createElement('div');
+      reason.textContent = d.reason || d.note || d.error || '';
+      box.append(reason);
+      const pol = document.createElement('div');
+      pol.textContent = 'Your policy: ' + record.policy + (blocked
+        ? ' — blocked. This peer network will not be loaded or run.'
+        : decision.warn ? ' — warning: not valid. Continue only if you trust this peer; explicit consent is required.'
+        : record.status === 'valid' ? ' — credential verified for this peer and its current network definition.'
+        : ' — status shown; loading still needs your consent.');
+      box.append(pol);
+      if (d.computedHash) {
+        const h = document.createElement('div');
+        h.style.fontFamily = 'ui-monospace, monospace';
+        h.textContent = 'network SHA-256 ' + d.computedHash.slice(0, 16) + '… / credential ' + String(d.claimedHash || '').slice(0, 16) + '…';
+        box.append(h);
+      }
+      if (blocked) {
+        box.classList.add('ns-msg', 'bot', 'ns-consent');
+        const msgs = document.querySelector('#ns-msgs');
+        msgs.append(box);
+        msgs.scrollTop = msgs.scrollHeight;
+        return;
+      }
+      if (!card) return;
+      card.dataset.tgDone = '1';
+      const actions = card.querySelector('.ns-consent-actions');
+      if (actions) actions.before(box); else card.append(box);
+      if (decision.warn && actions) actions.querySelector('[data-d="always"]')?.remove();
+    }
+
+    // The runtime's mock model summarises a peer answer by echoing the peer's CRUSE
+    // envelope ({cruse, text, presentation, source}). Show the peer's text instead.
+    function readableAnswer(text) {
+      const start = text.indexOf('{"cruse"');
+      if (start < 0) return null;
+      let depth = 0, inStr = false, esc = false, end = -1;
+      for (let i = start; i < text.length; i++) {
+        const c = text[i];
+        if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+        if (c === '"') inStr = true;
+        else if (c === '{') depth++;
+        else if (c === '}' && --depth === 0) { end = i + 1; break; }
+      }
+      if (end < 0) return null;
+      try {
+        const env = JSON.parse(text.slice(start, end));
+        if (typeof env.text !== 'string') return null;
+        const before = text.slice(0, start).replace(/\(mock summary\) Based on the tools I consulted:\s*$/, 'Peer agent answered (mock model): ');
+        return (before + env.text.trim() + text.slice(end)).trim();
+      } catch { return null; }
+    }
+    function tidyAnswers(root) {
+      for (const bubble of root.querySelectorAll('.ns-msg')) {
+        if (bubble.classList.contains('ns-consent') || bubble.dataset.tgReadable) continue;
+        const text = bubble.textContent || '';
+        let readable = readableAnswer(text);
+        const declined = text.match(/^\(mock summary\) Based on the tools I consulted:\s*The user declined to contact (\S+?)\. Proceed without it and note that to the user\.\s*$/);
+        if (readable === null && declined) {
+          const host = declined[1];
+          const blocked = gateState.blocks.some(b => b.host === host && /block|changed after consent/.test(b.reason));
+          readable = blocked
+            ? 'TrustGate blocked ' + host + '. The peer network was not loaded or run, so there is no answer from it.'
+            : 'You declined to contact ' + host + ', so the peer network was not loaded.';
+        } else if (readable === null && text.startsWith('(mock summary) Based on the tools I consulted:')) {
+          readable = 'Assistant (mock model): ' + text.slice('(mock summary) Based on the tools I consulted:'.length).trim();
+        }
+        if (readable !== null) { bubble.dataset.tgReadable = '1'; bubble.textContent = readable; }
+      }
+    }
+    new MutationObserver(() => { const m = document.querySelector('#ns-msgs'); if (m) tidyAnswers(m); })
+      .observe(document.querySelector('#app'), { childList: true, subtree: true, characterData: true });
+
+    const gateState = installTrustGate(engine, {
+      verify: verifyPeer,
+      getPolicy,
+      origins: () => ({ peer1: origins.peer1, peer2: origins.peer2, peer3: origins.peer3 }),
+      issuerBase: () => (getMode() === 'local' ? origins.issuer : ''),
+      renderResult,
+      log
+    });
+
+    let selected = null;
+    document.querySelectorAll('.peer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selected = btn.dataset.peer;
+        document.querySelectorAll('.peer-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const target = origins[selected].replace(/\/$/, '') + '/' + selected;
+        engine.top.network.setLink('peer', target);
+        log('Selected ' + btn.dataset.name + ' → ' + target);
+        const input = document.querySelector('#ns-input');
+        if (!input.value.trim()) input.value = 'Ask ' + btn.dataset.name + ' to introduce itself and say what it does.';
+        input.focus();
+      });
+    });
+
+    document.querySelectorAll('input[name="policy"]').forEach(input => {
+      input.addEventListener('change', () => {
+        engine.consent?.clear();
+        log('Policy changed to ' + getPolicy() + '.');
+      });
+    });
+
+    window.__trustgate = { engine, trace, gateState, getPolicy, selected: () => selected };
+    log('nsDeploy runtime loaded network "' + engine.top.network.name + '"' + (engine.mockLLM ? ' (browser mock model)' : '') + '.');
+  </script>
+</body>
+</html>
