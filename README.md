@@ -7,6 +7,16 @@ TrustGate is an agentic website whose agent network runs in the browser on the n
 
 The MVP specification notes that consent and sandboxing do not establish trust in a peer. TrustGate adds independent evidence.
 
+## Live demo
+
+- TrustGate: https://trustgate.meridianassurance.org
+- Peer 1 (valid credential): https://peer-1.meridianassurance.org
+- Peer 2 (revoked credential): https://peer-2.meridianassurance.org
+- Peer 3 (changed since testing): https://peer-3.meridianassurance.org
+- Demo issuer (did:web:meridianassurance.org:demo): https://meridianassurance.org/demo/did.json
+
+All credentials are DEMO credentials signed with a demo-only key.
+
 ## What it does
 
 - A conforming agentic site: `agent-manifest.json`, a Neuro SAN JSON network definition (`trustgate.network.json`), `links.json`, the vendored nsDeploy browser runtime (`runtime/`, commit `58e5f31`, Apache-2.0) and a chat interface.
